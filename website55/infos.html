@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infos & Ablauf – Seitenwerk</title>
+<style>
+  :root { --bg: #ffffff; --bg-soft: #f5f5f7; --text: #1d1d1f; --text-soft: #6e6e73; --accent: #0071e3; --accent-hover: #0077ed; --radius: 20px; --max: 980px; --ease-spring: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.75); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+  nav .wrap { display: flex; align-items: center; height: 60px; }
+  .logo { font-weight: 600; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .nav-separator { height: 16px; width: 1px; background-color: rgba(0,0,0,0.15); margin: 0 16px; }
+  
+  .nav-links { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+  .nav-link { font-size: 0.95rem; color: var(--text-soft); font-weight: 500; transition: color 0.3s ease; }
+  .nav-link:hover, .nav-link.active { color: var(--text); }
+
+  header { padding: 90px 0 40px; text-align: center; background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%); }
+  header h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 16px; }
+
+  section { padding: 80px 0; }
+  section.soft { background: var(--bg-soft); }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; text-align: center; margin-bottom: 16px; }
+  .sub { text-align: center; color: var(--text-soft); max-width: 620px; margin: 0 auto 56px; font-size: 1.1rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card { background: #fff; border-radius: var(--radius); padding: 36px 32px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.02); transition: all 0.5s var(--ease-spring); }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08); }
+  .card .icon { width: 48px; height: 48px; border-radius: 14px; background: var(--bg-soft); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+  .card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+  .card p { color: var(--text-soft); font-size: 1rem; }
+
+  /* --- NEU: Schritte mit verbindender Linie --- */
+  .steps { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+    gap: 32px; 
+    position: relative; 
+    max-width: 850px; 
+    margin: 0 auto;
+  }
+
+  /* Die graue Linie im Hintergrund */
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 26px; /* Mitte der Kreise */
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: #e5e5ea;
+    z-index: 0;
+  }
+
+  .step { 
+    text-align: center; 
+    padding: 0 12px; 
+    position: relative; 
+    z-index: 1; /* Damit die Kreise über der Linie liegen */
+  }
+  
+  .step .num { 
+    width: 52px; 
+    height: 52px; 
+    border-radius: 50%; 
+    background: var(--accent); 
+    color: #fff; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: 600; 
+    font-size: 1.2rem; 
+    margin: 0 auto 20px; 
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25); 
+    border: 4px solid var(--bg-soft); /* Verhindert, dass die Linie durch den Kreis blitzt */
+  }
+  
+  .step h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+  .step p { color: var(--text-soft); font-size: 0.95rem; }
+
+  /* Auf dem Handy die Linie ausblenden, da die Schritte untereinander stehen */
+  @media (max-width: 768px) {
+    .steps::before { display: none; }
+  }
+  /* ------------------------------------------- */
+
+  .betreuung { background: #fff; border-radius: var(--radius); padding: 48px 40px; max-width: 760px; margin: 0 auto; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06); text-align: center; }
+  .betreuung h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 16px; }
+  .betreuung p { color: var(--text-soft); font-size: 1.05rem; margin-bottom: 20px; }
+  .betreuung ul { list-style: none; text-align: left; max-width: 460px; margin: 0 auto; }
+  .betreuung li { position: relative; padding-left: 32px; margin-bottom: 12px; font-size: 1.05rem; }
+  .betreuung li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+  footer { background: var(--bg-soft); padding: 48px 0; font-size: 0.9rem; color: var(--text-soft); border-top: 1px solid rgba(0, 0, 0, 0.05); }
+  footer .wrap { display: flex; justify-content: space-between; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease-spring), transform 0.8s var(--ease-spring); }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo" style="text-decoration:none;">Seiten<span>werk</span></a>
+    <span class="nav-separator"></span>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Hauptseite</a>
+      <a href="infos.html" class="nav-link active">Infos</a>
+      <a href="kontakt.html" class="nav-link">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1 class="reveal">Alles Wichtige im Überblick</h1>
+  </div>
+</header>
+
+<section id="leistungen">
+  <div class="wrap">
+    <h2 class="reveal">Was Sie bekommen</h2>
+    <p class="sub reveal">Eine Website, die zu Ihrem Unternehmen passt – und die Sie nicht selbst pflegen müssen.</p>
+    <div class="grid">
+      <div class="card reveal"><div class="icon">🌐</div><h3>Moderne Website</h3><p>Klare Struktur, schnelle Ladezeiten, professioneller Auftritt – passend zu Ihrer Branche.</p></div>
+      <div class="card reveal" style="transition-delay: 0.1s;"><div class="icon">📱</div><h3>Mobil optimiert</h3><p>Die meisten Besucher kommen am Handy. Ihre Seite sieht auf jedem Gerät perfekt aus.</p></div>
+      <div class="card reveal" style="transition-delay: 0.2s;"><div class="icon">🛠️</div><h3>Laufende Betreuung</h3><p>Domain, Wartung und kleine Verbesserungen – monatlich, ohne dass Sie sich kümmern müssen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2 class="reveal">So funktioniert's</h2>
+    <p class="sub reveal">Drei Schritte – dann sind Sie online.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Kurzes Gespräch</h3><p>Wir klären, was Ihr Unternehmen braucht – unverbindlich und in Ruhe.</p></div>
+      <div class="step reveal" style="transition-delay: 0.1s;"><div class="num">2</div><h3>Wir bauen Ihre Seite</h3><p>Inhalte, Bilder, Struktur – Sie liefern die Infos, wir setzen um.</p></div>
+      <div class="step reveal" style="transition-delay: 0.2s;"><div class="num">3</div><h3>Sie sind online</h3><p>Wir kümmern uns um Domain, Technik und laufende Verbesserungen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Betreuung, die mitdenkt</h2>
+    <p class="sub reveal">Kein Einmal-Projekt, das nach ein paar Monaten veraltet.</p>
+    <div class="betreuung reveal">
+      <h3>Monatliche Betreuung inklusive</h3>
+      <p>Nach der Einrichtung übernehmen wir die laufende Pflege Ihrer Website – zum monatlichen Pauschalbetrag, ohne Überraschungen.</p>
+      <ul>
+        <li>Domain und Hosting</li>
+        <li>Technische Wartung und Sicherheit</li>
+        <li>Kleine Änderungen an Texten, Zeiten und Bildern</li>
+        <li>Laufende Verbesserungen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year"></span> Seitenwerk – Wien & Niederösterreich</div>
+    <div><a href="index.html">Hauptseite</a> · <a href="infos.html">Infos</a> · <a href="kontakt.html">Kontakt</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontakt – Seitenwerk</title>
+<style>
+  :root { --bg: #ffffff; --bg-soft: #f5f5f7; --text: #1d1d1f; --text-soft: #6e6e73; --accent: #0071e3; --accent-hover: #0077ed; --radius: 20px; --max: 980px; --ease-spring: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.75); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+  nav .wrap { display: flex; align-items: center; height: 60px; }
+  .logo { font-weight: 600; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .nav-separator { height: 16px; width: 1px; background-color: rgba(0,0,0,0.15); margin: 0 16px; }
+  
+  .nav-links { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+  .nav-link { font-size: 0.95rem; color: var(--text-soft); font-weight: 500; transition: color 0.3s ease; }
+  .nav-link:hover, .nav-link.active { color: var(--text); }
+
+  header { padding: 90px 0 40px; text-align: center; background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%); }
+  header h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 16px; }
+  header p { font-size: 1.15rem; color: var(--text-soft); max-width: 600px; margin: 0 auto; }
+
+  section { padding: 20px 0 100px; }
+  .contact-container { display: flex; flex-direction: column; gap: 40px; max-width: 800px; margin: 0 auto; }
+
+  .map-card { background: #fff; border-radius: var(--radius); padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.03); text-align: center; }
+  .map-card h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; }
+  .map-card p { color: var(--text-soft); margin-bottom: 32px; font-size: 1rem; }
+  
+  .map-container { width: 100%; max-width: 600px; margin: 0 auto; }
+  .map-container svg { width: 100%; height: auto; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.08)); }
+  
+  .map-legend { display: flex; justify-content: center; gap: 24px; margin-top: 32px; font-size: 0.9rem; color: var(--text-soft); font-weight: 500; }
+  .map-legend .dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+  .dot.blue { background: var(--accent); }
+  .dot.grey { background: #e5e5ea; }
+
+  .contact-card { background: #fff; border-radius: var(--radius); padding: 48px 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.03); text-align: center; }
+  .contact-card h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 12px; }
+  .contact-card p { color: var(--text-soft); font-size: 1.05rem; margin-bottom: 32px; }
+
+  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 16px 36px; border-radius: 980px; font-size: 1.05rem; font-weight: 500; transition: all 0.4s var(--ease-spring); box-shadow: 0 4px 12px rgba(0, 113, 227, 0.2); }
+  .btn:hover { background: var(--accent-hover); transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 20px rgba(0, 113, 227, 0.3); }
+
+  .info { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(0,0,0,0.08); font-size: 0.95rem; color: var(--text-soft); }
+  .info p { margin-bottom: 10px; }
+
+  footer { background: var(--bg-soft); padding: 48px 0; font-size: 0.9rem; color: var(--text-soft); border-top: 1px solid rgba(0, 0, 0, 0.05); }
+  footer .wrap { display: flex; justify-content: space-between; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease-spring), transform 0.8s var(--ease-spring); }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo" style="text-decoration:none;">Seiten<span>werk</span></a>
+    <span class="nav-separator"></span>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Hauptseite</a>
+      <a href="infos.html" class="nav-link">Infos</a>
+      <a href="kontakt.html" class="nav-link active">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1 class="reveal">Reden wir kurz</h1>
+    <p class="reveal" style="transition-delay: 0.1s;">Sie haben ein Unternehmen in Wien oder Niederösterreich und noch keine Website? Schreiben Sie uns.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="contact-container">
+      
+      <div class="map-card reveal">
+        <h2>Wir sind für Sie da</h2>
+        <p>Seitenwerk arbeitet persönlich und regional.</p>
+        
+        <div class="map-container">
+          <!-- Österreichkarte (Bundesländer) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 2 289 149" aria-label="Karte von Österreich mit markierten Bundesländern Wien und Niederösterreich">
+            <g stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Übrige Bundesländer (Hellgrau) -->
+              <path d="M207.6 30.8 L205.2 29.2 L202.5 28.6 L201.4 27.6 L200.1 27.5 L198.6 26.4 L197.8 26.1 L195.5 26.5 L193.4 25.8 L192.6 25.8 L191.6 26.5 L189.2 29.2 L188.2 29.8 L186.8 29.5 L185.5 28.8 L183.6 28.1 L178.4 27.6 L177.1 27.0 L176.2 25.9 L176.1 24.5 L176.4 23.1 L176.0 22.4 L171.4 18.6 L170.5 18.4 L170.0 18.6 L169.6 19.5 L169.5 20.9 L168.9 23.1 L168.9 25.9 L168.4 27.9 L167.8 29.1 L166.1 31.0 L164.9 31.8 L164.0 31.8 L161.5 30.1 L158.5 29.2 L157.4 29.1 L156.2 29.6 L155.4 30.8 L155.2 32.5 L154.6 35.0 L154.6 37.0 L153.6 39.6 L152.4 41.0 L149.1 43.9 L147.8 44.6 L144.9 44.6 L141.8 45.4 L140.1 46.1 L137.2 48.6 L133.5 50.1 L129.6 54.1 L129.4 54.6 L129.4 55.6 L130.0 56.8 L133.6 60.5 L135.8 59.2 L138.0 59.1 L139.0 58.8 L139.8 58.8 L140.9 59.4 L142.4 60.9 L143.6 61.5 L146.8 61.5 L148.9 60.8 L149.8 60.8 L150.5 61.1 L151.2 62.2 L151.0 63.0 L149.1 64.0 L148.6 64.8 L148.5 67.0 L148.8 69.0 L149.6 70.8 L155.9 76.6 L156.8 78.0 L156.9 80.8 L157.4 82.9 L156.4 85.5 L156.5 86.8 L156.9 87.4 L160.1 90.6 L161.8 90.4 L164.2 90.4 L165.1 90.0 L166.1 88.9 L166.6 87.8 L166.8 86.4 L166.4 85.5 L165.2 84.4 L164.5 83.1 L164.1 81.8 L164.1 80.1 L164.4 79.5 L165.4 78.4 L168.8 76.1 L169.5 75.9 L171.0 75.9 L173.4 77.1 L175.2 77.6 L176.4 78.8 L177.2 80.8 L178.2 81.5 L180.0 81.4 L182.8 80.5 L184.0 80.5 L186.1 81.9 L187.5 82.0 L188.6 81.6 L194.1 78.8 L196.4 76.8 L199.6 75.6 L202.8 73.8 L202.8 69.4 L203.9 67.0 L203.9 65.6 L203.1 64.8 L202.4 64.4 L199.0 63.5 L196.8 62.5 L195.4 61.6 L194.0 60.2 L193.1 58.4 L193.1 57.2 L193.6 55.2 L193.4 50.8 L193.6 49.6 L194.1 48.8 L195.6 47.8 L196.9 47.9 L200.2 50.5 L202.1 50.6 L205.9 49.8 L206.9 49.1 L208.1 47.9 L210.5 47.2 L211.9 46.2 L212.2 45.4 L212.2 44.0 L211.1 41.8 L211.0 39.2 L209.4 36.1 L208.2 34.6 L208.1 33.1 L208.4 32.0 L208.2 31.5Z" fill="#e5e5ea" />
+              <path d="M289.9 52.0 L288.9 52.4 L288.2 53.0 L287.8 54.2 L286.9 55.1 L286.0 55.1 L284.5 54.2 L283.5 54.2 L281.2 56.0 L278.2 57.2 L277.4 58.2 L276.6 59.8 L273.6 63.0 L272.8 63.5 L271.9 63.2 L270.8 62.2 L269.9 61.9 L268.2 62.2 L267.4 63.0 L266.1 64.9 L265.1 65.9 L264.8 67.0 L264.8 68.1 L264.4 69.0 L262.8 70.5 L262.5 71.1 L262.8 74.8 L263.4 75.9 L264.6 77.1 L265.2 78.5 L265.2 79.9 L264.0 82.6 L264.0 85.5 L263.5 86.4 L260.0 89.6 L258.8 90.4 L257.9 90.5 L257.1 91.4 L254.5 92.9 L253.9 93.5 L253.5 94.8 L253.6 96.0 L255.4 101.0 L256.4 105.1 L256.2 111.1 L257.5 113.6 L257.8 114.6 L257.5 115.9 L256.8 117.4 L253.6 121.8 L253.6 123.4 L255.2 123.1 L257.0 122.0 L259.6 118.6 L262.0 117.0 L263.9 114.6 L264.8 114.2 L268.0 114.1 L268.9 113.9 L269.6 113.1 L270.6 111.2 L270.5 109.0 L271.4 106.9 L271.1 106.4 L269.5 105.0 L268.1 102.2 L268.2 101.1 L269.6 98.6 L269.6 97.9 L268.6 95.4 L268.6 94.1 L269.0 93.0 L269.6 92.2 L270.9 91.5 L273.5 90.8 L275.9 88.6 L276.5 87.0 L276.6 82.9 L276.1 81.2 L275.2 80.0 L272.4 79.4 L269.0 78.0 L268.2 77.1 L268.2 76.4 L268.5 76.0 L270.1 75.0 L270.9 74.2 L271.5 72.8 L272.2 72.0 L273.4 71.6 L274.9 71.6 L276.0 72.0 L276.8 72.9 L277.5 74.5 L278.1 74.9 L279.8 75.1 L281.5 75.1 L283.6 74.1 L286.6 74.4 L289.5 74.0 L290.6 73.6 L291.1 73.1 L291.4 72.4 L291.2 71.6 L289.6 67.5 L289.4 66.0 L289.6 65.5 L291.4 63.9 L292.0 62.1 L292.0 59.2 L292.5 56.9 L292.4 56.5 L290.9 55.0 L290.5 52.8Z" fill="#e5e5ea" />
+              <path d="M135.0 59.8 L133.6 60.6 L133.8 62.0 L134.2 62.9 L136.1 64.6 L137.0 66.0 L137.9 68.1 L137.9 69.5 L136.8 71.6 L135.6 74.8 L135.8 75.6 L136.5 76.1 L139.2 76.4 L140.1 76.8 L141.5 78.2 L141.8 79.2 L141.6 81.6 L139.9 85.8 L140.0 88.6 L139.6 89.8 L138.5 90.6 L136.8 90.4 L131.1 86.2 L130.1 85.0 L130.0 82.5 L129.6 81.6 L128.5 80.0 L127.5 79.1 L126.8 78.9 L124.9 78.9 L123.5 79.4 L122.6 80.2 L122.0 81.5 L124.8 84.1 L125.0 84.8 L125.1 86.5 L125.8 89.1 L125.6 89.8 L124.5 91.8 L122.6 94.0 L119.1 96.0 L118.2 97.6 L116.9 98.6 L114.6 99.1 L111.6 98.8 L109.6 99.4 L108.0 99.4 L104.2 100.1 L103.8 100.9 L103.5 106.9 L104.8 110.8 L105.0 111.0 L107.5 111.4 L108.6 112.1 L111.9 110.6 L115.0 108.4 L116.6 108.0 L118.9 108.0 L124.1 110.1 L124.6 110.1 L125.8 109.5 L127.0 109.6 L129.1 111.0 L134.0 112.2 L137.0 114.2 L140.6 115.4 L142.6 115.2 L145.9 114.2 L146.6 113.8 L148.2 111.8 L149.2 111.4 L150.6 111.4 L153.4 112.5 L155.5 112.2 L156.8 112.4 L162.8 114.1 L163.9 114.8 L165.5 116.5 L168.8 119.0 L169.9 117.6 L171.1 115.1 L171.9 112.9 L172.0 110.9 L173.8 108.9 L173.9 107.9 L171.9 105.6 L170.4 102.9 L169.4 101.9 L168.2 101.4 L166.4 101.4 L163.9 102.0 L162.9 101.9 L161.9 101.4 L161.0 100.5 L160.6 99.8 L159.2 94.8 L159.2 93.0 L160.0 90.6 L156.8 87.4 L156.2 86.4 L156.4 85.0 L157.2 82.9 L156.8 80.8 L156.6 78.0 L155.8 76.6 L149.5 70.8 L148.6 69.0 L148.4 67.0 L148.5 64.8 L149.1 63.9 L150.9 63.0 L151.1 62.5 L150.9 61.6 L149.8 60.9 L148.9 60.9 L146.8 61.6 L143.6 61.6 L142.4 61.0 L140.9 59.5 L139.8 58.9 L139.0 58.9 L138.0 59.2 L136.4 59.2Z" fill="#e5e5ea" />
+              <path d="M257.6 89.9 L256.0 87.0 L255.5 86.8 L252.5 86.8 L249.4 85.6 L248.1 84.9 L246.0 82.9 L245.4 81.1 L244.6 80.1 L243.6 79.6 L242.2 79.4 L241.1 78.4 L240.4 76.5 L239.8 75.9 L238.1 75.2 L236.5 73.9 L232.8 73.2 L229.0 71.4 L227.6 70.2 L226.1 69.8 L225.1 70.1 L223.9 71.1 L221.9 71.9 L220.2 73.2 L218.0 73.6 L215.8 74.4 L213.4 74.5 L211.2 75.6 L209.9 75.6 L207.2 74.8 L204.9 74.9 L203.4 74.2 L203.0 73.9 L202.6 73.9 L199.6 75.8 L196.4 76.9 L194.1 78.9 L188.6 81.8 L187.5 82.1 L186.1 82.0 L184.0 80.6 L182.8 80.6 L180.0 81.5 L178.2 81.6 L177.1 80.8 L176.2 78.8 L175.2 77.8 L173.4 77.2 L171.0 76.0 L169.5 76.0 L168.8 76.2 L165.4 78.5 L164.5 79.5 L164.2 80.1 L164.2 81.8 L164.6 83.1 L165.4 84.4 L166.5 85.5 L166.9 86.4 L166.9 87.2 L166.2 88.9 L165.1 90.1 L164.2 90.5 L161.8 90.5 L160.1 90.8 L159.4 93.0 L159.4 94.8 L160.8 99.8 L161.9 101.2 L163.6 101.9 L166.4 101.2 L168.2 101.2 L169.4 101.8 L170.2 102.5 L171.6 105.1 L174.0 107.9 L173.9 108.9 L172.1 110.9 L172.0 112.9 L171.2 115.1 L170.0 117.6 L168.9 119.0 L169.0 119.5 L169.9 120.5 L170.8 120.9 L171.6 120.9 L172.9 120.4 L175.6 118.4 L177.5 116.5 L178.9 115.6 L180.4 114.0 L182.5 113.0 L183.6 113.0 L185.9 114.4 L188.9 115.0 L191.6 117.0 L192.6 116.9 L194.2 115.6 L195.5 115.6 L197.4 116.2 L199.4 116.2 L201.6 115.5 L203.8 115.2 L206.4 114.1 L208.1 114.0 L209.1 114.5 L210.6 115.9 L213.0 117.2 L214.5 119.1 L215.1 120.5 L215.4 123.4 L214.4 126.6 L214.4 127.6 L215.4 130.0 L215.5 133.1 L216.0 134.9 L220.6 134.8 L223.1 135.4 L225.2 135.4 L228.2 134.8 L230.2 134.8 L231.2 135.1 L232.8 136.1 L233.8 136.1 L234.5 135.5 L235.2 134.4 L236.5 133.4 L239.4 132.8 L241.6 131.5 L244.4 131.2 L247.8 130.1 L248.9 130.4 L251.9 131.9 L252.9 131.9 L253.4 131.5 L253.5 130.9 L252.4 128.1 L252.5 124.9 L253.5 123.4 L253.4 122.2 L253.9 121.0 L256.6 117.4 L257.6 114.9 L257.4 113.6 L256.1 111.1 L256.2 105.1 L255.2 101.0 L253.5 96.0 L253.4 94.8 L253.8 93.5 L254.5 92.8 L256.4 91.8 L257.8 90.6Z" fill="#e5e5ea" />
+              <path d="M124.8 84.4 L121.9 81.5 L119.6 81.5 L118.6 81.2 L117.8 80.8 L115.8 78.6 L114.8 78.0 L113.2 77.8 L111.6 78.1 L110.5 78.1 L109.5 77.6 L108.9 77.0 L107.9 76.8 L107.1 77.2 L106.9 78.0 L107.5 80.6 L107.4 81.0 L106.5 81.8 L98.2 81.8 L96.4 82.4 L94.5 83.4 L93.1 83.8 L86.5 83.6 L85.5 84.2 L84.4 86.4 L83.5 87.1 L82.1 87.4 L80.1 87.0 L79.1 87.4 L78.0 88.4 L77.4 89.9 L76.9 90.4 L74.2 91.2 L72.1 93.1 L71.0 93.2 L69.6 92.8 L67.9 92.8 L65.6 93.6 L64.0 93.6 L62.0 93.0 L61.0 92.0 L59.9 90.1 L57.6 88.0 L57.1 86.5 L56.5 86.0 L52.8 85.8 L49.1 83.9 L48.1 83.6 L46.9 83.9 L45.9 84.6 L44.9 85.0 L43.8 84.9 L42.2 84.2 L41.2 84.2 L40.8 84.8 L40.6 85.2 L40.8 86.1 L41.5 87.5 L41.8 88.5 L41.8 90.6 L41.1 92.4 L38.0 95.1 L37.4 96.2 L36.1 97.5 L34.0 98.5 L31.4 98.8 L31.4 104.5 L30.2 107.4 L29.1 108.8 L28.6 109.8 L28.4 111.5 L27.8 113.1 L28.0 115.6 L26.6 118.4 L26.6 119.6 L27.1 121.6 L28.4 122.1 L29.4 122.1 L30.4 121.8 L30.9 121.2 L31.9 119.1 L33.9 117.9 L36.0 115.0 L36.6 114.6 L37.6 114.6 L38.4 115.0 L39.5 116.1 L40.5 117.6 L41.1 119.1 L41.1 121.6 L41.9 122.8 L42.6 123.1 L44.4 123.2 L45.6 123.0 L47.4 122.2 L48.4 122.2 L49.6 122.9 L51.2 124.2 L52.9 126.5 L54.1 127.4 L57.1 128.0 L60.8 128.1 L61.6 127.8 L62.6 126.6 L63.9 124.0 L65.5 119.5 L67.4 117.6 L68.4 117.0 L71.8 116.2 L74.2 116.2 L75.6 116.6 L76.6 116.6 L79.4 115.4 L81.6 116.0 L82.8 116.0 L84.8 115.2 L86.1 115.2 L89.4 116.9 L90.4 117.0 L94.9 115.1 L98.0 113.2 L102.1 112.8 L103.4 112.1 L104.8 111.0 L103.8 108.5 L103.4 106.9 L103.8 100.5 L104.8 99.8 L105.8 99.8 L108.0 99.2 L109.6 99.2 L111.6 98.6 L114.6 99.0 L117.6 98.1 L119.1 95.9 L121.4 94.8 L123.6 92.9 L125.2 90.2 L125.6 88.9 L125.0 86.5Z" fill="#e5e5ea" />
+              <path d="M15.5 81.6 L13.4 83.4 L10.6 84.8 L9.6 85.9 L9.8 86.9 L11.0 88.8 L11.1 91.0 L10.5 92.4 L7.2 96.8 L7.2 97.8 L8.0 99.9 L7.8 103.2 L8.8 105.2 L9.0 108.9 L9.9 109.8 L11.6 110.0 L13.6 110.6 L15.6 111.9 L17.8 112.8 L18.1 113.1 L18.5 114.2 L18.5 116.6 L19.2 117.5 L23.0 119.5 L25.5 121.5 L26.9 121.8 L27.0 121.1 L26.5 119.6 L26.5 118.4 L27.9 115.6 L27.9 114.4 L27.6 113.6 L27.8 112.6 L28.2 111.5 L28.5 109.8 L29.0 108.8 L30.1 107.4 L31.2 104.5 L31.2 98.6 L30.9 97.9 L30.9 96.8 L31.6 94.9 L31.6 94.0 L31.2 93.6 L29.5 93.9 L27.8 93.9 L27.2 93.6 L26.5 92.8 L26.2 92.0 L26.2 89.0 L26.0 88.4 L25.4 87.8 L23.2 87.0 L21.2 84.5 L18.4 83.9 L17.9 83.6 L16.2 81.8Z" fill="#e5e5ea" />
+              <path d="M115.0 108.5 L111.9 110.8 L108.8 112.1 L108.4 113.2 L107.4 114.4 L105.8 115.0 L104.6 115.8 L104.2 116.5 L104.4 117.5 L105.6 119.6 L106.2 122.0 L107.2 122.9 L109.9 123.6 L110.8 124.5 L111.2 125.9 L111.4 127.4 L111.8 128.1 L114.4 130.8 L116.1 133.2 L117.2 133.9 L118.9 134.4 L121.6 136.0 L123.8 136.1 L125.8 135.5 L126.1 134.0 L127.8 132.2 L128.5 131.9 L130.8 131.5 L134.1 130.0 L135.4 128.9 L135.4 127.8 L134.9 127.0 L132.1 124.4 L130.8 121.2 L127.9 118.1 L127.6 117.5 L127.6 115.0 L125.4 112.0 L124.5 110.2 L123.4 110.0 L118.9 108.1 L116.6 108.1Z" fill="#e5e5ea" />
+              <path d="M124.6 110.2 L125.5 112.0 L127.8 115.0 L127.8 117.5 L128.0 118.1 L130.9 121.2 L132.2 124.4 L135.0 127.0 L135.6 128.1 L135.5 128.9 L134.1 130.1 L130.8 131.6 L128.5 132.0 L127.8 132.4 L126.2 134.0 L125.9 135.5 L127.4 136.1 L130.1 136.4 L132.6 138.0 L135.6 138.1 L143.0 139.1 L144.2 139.5 L145.8 140.5 L148.0 141.4 L149.6 141.4 L152.2 140.4 L155.1 141.0 L156.6 141.0 L159.0 141.9 L161.1 142.1 L167.4 143.9 L169.1 143.8 L170.9 143.1 L172.5 143.0 L173.5 143.2 L176.4 144.9 L179.9 145.0 L183.2 147.2 L184.5 147.8 L188.5 147.9 L191.0 147.2 L192.8 147.2 L197.0 149.0 L198.1 149.1 L198.8 148.6 L200.2 146.4 L202.5 144.4 L204.1 143.8 L206.5 143.6 L207.2 143.2 L207.8 142.5 L208.6 139.4 L209.6 138.0 L212.0 137.0 L214.2 136.4 L215.9 135.1 L215.4 133.1 L215.2 130.0 L214.2 127.6 L214.2 126.6 L215.2 123.4 L215.0 120.5 L214.4 119.1 L213.0 117.4 L211.0 116.2 L209.1 114.6 L208.1 114.1 L206.4 114.2 L203.8 115.4 L201.6 115.6 L199.4 116.4 L197.4 116.4 L195.5 115.8 L194.2 115.8 L192.6 117.0 L191.6 117.1 L188.9 115.1 L185.9 114.5 L183.6 113.1 L182.5 113.1 L180.4 114.1 L178.9 115.8 L177.5 116.6 L175.6 118.5 L172.4 120.8 L170.8 121.0 L169.9 120.6 L168.6 119.0 L165.5 116.6 L163.5 114.6 L156.8 112.5 L155.5 112.4 L153.4 112.6 L151.1 111.6 L149.2 111.5 L148.2 111.9 L146.8 113.8 L145.9 114.4 L142.6 115.4 L140.6 115.5 L137.0 114.4 L134.0 112.4 L129.1 111.1 L126.6 109.6 L125.8 109.6Z" fill="#e5e5ea" />
+              <!-- Niederösterreich (Blau) -->
+              <path d="M212.4 3.9 L211.6 4.6 L211.2 5.5 L211.2 6.5 L211.9 9.0 L211.9 10.8 L211.0 14.0 L211.0 16.5 L210.8 17.0 L209.9 17.6 L208.4 17.8 L206.6 17.5 L205.5 18.4 L204.9 19.5 L203.1 21.4 L202.4 22.8 L202.1 26.2 L201.5 27.6 L202.5 28.5 L204.5 28.9 L205.8 29.4 L207.6 30.6 L208.4 31.5 L208.5 32.2 L208.2 34.2 L211.1 39.2 L211.1 41.2 L212.2 43.5 L212.4 45.4 L212.0 46.2 L211.2 47.0 L208.1 48.0 L206.9 49.2 L205.9 49.9 L202.9 50.6 L200.2 50.6 L197.5 48.4 L196.5 47.9 L195.6 47.9 L194.6 48.4 L193.8 49.6 L193.5 50.8 L193.8 55.2 L193.2 57.2 L193.2 58.4 L193.9 59.9 L195.4 61.5 L196.8 62.4 L198.6 63.2 L202.4 64.2 L203.9 65.4 L204.1 66.5 L202.9 69.4 L202.9 73.8 L204.4 74.6 L207.2 74.6 L209.9 75.5 L211.2 75.5 L213.4 74.4 L215.8 74.2 L218.0 73.5 L220.2 73.1 L221.9 71.8 L223.9 71.0 L225.1 70.0 L226.1 69.6 L226.9 69.8 L229.0 71.2 L232.8 73.1 L236.5 73.8 L238.1 75.1 L239.8 75.8 L240.5 76.5 L241.2 78.4 L242.0 79.1 L244.0 79.6 L245.1 80.5 L246.1 82.9 L248.1 84.8 L249.4 85.5 L252.5 86.6 L255.5 86.6 L256.6 87.6 L257.9 90.4 L259.2 90.0 L261.4 88.4 L263.4 86.4 L264.0 85.1 L263.9 82.6 L265.1 79.9 L265.1 78.5 L264.5 77.1 L263.2 75.9 L262.6 74.8 L262.4 71.1 L262.6 70.5 L264.2 69.0 L264.6 68.1 L264.8 66.4 L267.2 63.0 L268.8 61.9 L269.9 61.8 L270.8 62.1 L271.9 63.1 L272.8 63.4 L273.6 62.9 L276.5 59.8 L277.2 58.2 L278.2 57.1 L281.2 55.9 L283.5 54.1 L284.5 54.1 L286.0 55.0 L286.9 55.0 L287.6 54.2 L288.1 53.0 L288.9 52.2 L289.8 51.9 L289.8 51.0 L289.5 50.5 L288.1 49.5 L286.5 47.6 L284.9 43.2 L283.8 41.6 L282.9 39.8 L281.5 38.4 L281.0 37.1 L281.4 32.8 L284.1 27.1 L284.0 24.0 L283.4 22.0 L283.0 19.6 L282.6 18.9 L281.6 18.1 L280.4 18.1 L279.8 18.4 L278.0 18.1 L276.9 17.4 L274.8 16.8 L273.0 15.0 L269.5 13.9 L267.5 13.9 L266.8 14.1 L264.9 16.6 L264.0 17.2 L262.6 17.8 L258.1 18.0 L253.2 17.6 L250.5 16.6 L248.9 15.8 L246.2 13.2 L243.5 11.5 L241.9 11.4 L240.0 11.9 L237.5 11.8 L234.1 9.8 L230.8 8.6 L229.0 7.2 L225.1 5.4 L223.5 5.2 L221.0 6.5 L218.8 6.9 L218.1 6.6 L217.1 5.4 L216.0 4.5 L213.9 3.8Z" fill="#0071e3" />
+              <!-- Wien (Blau, innerhalb NÖ) -->
+              <path d="M269.8 42.5 L266.4 40.6 L264.9 40.5 L262.8 41.6 L260.4 43.5 L258.4 44.1 L257.6 44.6 L257.1 46.0 L257.1 49.0 L257.4 49.8 L259.6 53.1 L260.2 53.5 L261.1 53.5 L263.6 52.0 L265.8 51.6 L267.6 50.8 L270.8 50.5 L271.4 50.0 L271.5 48.5 L271.1 47.4 L271.1 45.1 L270.5 43.2Z" fill="#0071e3" stroke-width="1.3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-legend">
+          <span><span class="dot blue"></span>Wien & Niederösterreich</span>
+          <span><span class="dot grey"></span>Übriges Österreich</span>
+        </div>
+      </div>
+
+      <div class="contact-card reveal" style="transition-delay: 0.1s;">
+        <h2>Projekt anfragen</h2>
+        <p>Ein kurzer Satz reicht – wir melden uns zeitnah bei Ihnen.</p>
+        
+        <a class="btn" href="mailto:oliverradauer@icloud.com?subject=Anfrage%20Website&body=Hallo%20Seitenwerk%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20Website.%0A%0AMein%20Unternehmen%3A%20%0ABranche%3A%20%0AOrt%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">E-Mail schreiben</a>
+        
+        <div class="info">
+          <p><strong>E-Mail:</strong> <a href="mailto:oliverradauer@icloud.com">oliverradauer@icloud.com</a></p>
+          <p><strong>Region:</strong> Wien & Niederösterreich</p>
+          <p><strong>Antwortzeit:</strong> in der Regel innerhalb von 24 Stunden</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year"></span> Seitenwerk – Wien & Niederösterreich</div>
+    <div><a href="index.html">Hauptseite</a> · <a href="infos.html">Infos</a> · <a href="kontakt.html">Kontakt</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
